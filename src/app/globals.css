@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Danish Flower — design system
+   ============================================================ */
+
+:root {
+  --brand-primary: #c2255c;
+  --brand-accent: #f0a500;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-display-font), ui-serif, Georgia, "Times New Roman",
+    serif;
+
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: color-mix(in srgb, var(--brand-primary) 82%, #000);
+  --color-primary-soft: color-mix(in srgb, var(--brand-primary) 10%, #fff);
+  --color-primary-softer: color-mix(in srgb, var(--brand-primary) 6%, #fff);
+  --color-accent: var(--brand-accent);
+  --color-accent-dark: color-mix(in srgb, var(--brand-accent) 78%, #000);
+  --color-accent-soft: color-mix(in srgb, var(--brand-accent) 14%, #fff);
+
+  --color-cream: #faf6f1;
+  --color-cream-dark: #f1e9dd;
+  --color-ink: #241b16;
+  --color-ink-soft: #6f5f55;
+  --color-line: #e9dfd2;
+  --color-surface: #ffffff;
+  --color-success: #178a4c;
+  --color-danger: #d92d20;
+  --color-warning: #b54708;
+
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-soft: 0 2px 12px rgb(36 27 22 / 0.06);
+  --shadow-lift: 0 14px 34px -12px rgb(36 27 22 / 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand-primary);
+  color: #fff;
+}
+
+@layer components {
+  /* ---------- Layout ---------- */
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-pad {
+    @apply py-16 md:py-24;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-[13px];
+  }
+  .btn-md {
+    @apply px-6 py-3;
+  }
+  .btn-lg {
+    @apply px-7 py-3.5 text-base;
+  }
+  .btn-primary {
+    background-color: var(--brand-primary);
+    @apply text-white shadow-lg shadow-primary/30;
+  }
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--brand-primary) 85%, #000);
+  }
+  .btn-secondary {
+    background-color: var(--brand-accent);
+    @apply text-ink shadow-lg shadow-accent/30;
+  }
+  .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--brand-accent) 88%, #000);
+  }
+  .btn-outline {
+    @apply border border-ink/15 bg-white/60 text-ink backdrop-blur;
+  }
+  .btn-outline:hover {
+    @apply border-ink/35 bg-white;
+  }
+  .btn-soft {
+    background-color: color-mix(in srgb, var(--brand-primary) 10%, white);
+    @apply text-primary;
+  }
+  .btn-soft:hover {
+    background-color: color-mix(in srgb, var(--brand-primary) 18%, white);
+  }
+  .btn-ghost {
+    @apply text-ink-soft hover:bg-ink/5 hover:text-ink;
+  }
+  .btn-whatsapp {
+    @apply bg-[#25d366] text-white shadow-lg shadow-[#25d366]/30 hover:bg-[#1fb857];
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-danger/85;
+  }
+  .btn-strong {
+    @apply bg-ink text-white hover:bg-ink/85;
+  }
+
+  /* ---------- Forms ---------- */
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink shadow-soft transition-colors placeholder:text-ink-soft/60 focus:border-primary focus:outline-2 focus:outline-offset-0 focus:outline-primary/30 disabled:bg-cream disabled:opacity-60;
+  }
+  .error-text {
+    @apply mt-1.5 block text-xs text-danger;
+  }
+  .hint-text {
+    @apply mt-1.5 block text-xs text-ink-soft;
+  }
+
+  /* ---------- Cards / surfaces ---------- */
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink-soft;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+  .badge-success {
+    @apply bg-success/10 text-success;
+  }
+  .badge-muted {
+    @apply bg-ink/5 text-ink-soft;
+  }
+  .badge-danger {
+    @apply bg-danger/10 text-danger;
+  }
+  .badge-warning {
+    @apply bg-warning/10 text-warning;
+  }
+  .badge-featured {
+    background-color: color-mix(in srgb, var(--brand-primary) 12%, white);
+    color: var(--brand-primary);
+  }
+
+  /* ---------- Skeleton / loading ---------- */
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-line/70;
+  }
+
+  /* ---------- Misc ---------- */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .prose-soft p {
+    @apply text-ink-soft leading-relaxed;
+  }
+}
+
+/* ---------- Subtle animations ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease both;
+}
+.hero-bg:hover .hero-zoom {
+  animation: slow-zoom 14s ease-out both;
+}
+.hero-zoom {
+  animation: slow-zoom 16s ease-out both;
+}
+
+ul {
+  list-style: none;
+}
