@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * app/admin/layout.tsx — this only redirects based on the presence
  * of a Supabase auth cookie to avoid rendering the admin shell.
  */
-export function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isAdminArea = path === "/admin" || path.startsWith("/admin/");
   if (!isAdminArea) return NextResponse.next();
