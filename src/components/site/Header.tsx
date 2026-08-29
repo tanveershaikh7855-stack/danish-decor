@@ -1,23 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Flower2, Menu, X } from "lucide-react";
 import { PUBLIC_NAV } from "@/lib/defaults";
 import { buildGeneralEnquiryMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 import type { SiteSettings } from "@/lib/types";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
+import { cn } from "@/lib/utils";
 
 export default function Header({ settings }: { settings: SiteSettings }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 8);
+    handler();
+    window.addEventListener("scroll", handler, { passive: true });
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
+
   const waLink = buildWhatsAppLink(
     settings.whatsapp,
     buildGeneralEnquiryMessage(settings.business_name)
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-md">
-      <div className="container-site flex h-16 items-center justify-between gap-4 md:h-20">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b transition-all duration-300",
+        scrolled
+          ? "border-line/70 bg-cream/92 shadow-soft backdrop-blur-lg"
+          : "border-transparent bg-cream/70 backdrop-blur-md"
+      )}
+    >
+      <div
+        className={cn(
+          "container-site flex items-center justify-between gap-4 transition-[height] duration-300",
+          scrolled ? "h-14 md:h-16" : "h-16 md:h-20"
+        )}
+      >
         <Link
           href="/"
           className="flex items-center gap-2.5"

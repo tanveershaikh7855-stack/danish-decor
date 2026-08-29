@@ -92,23 +92,33 @@ export default async function HomePage() {
   return (
     <>
       {/* ============ Hero ============ */}
-      <section className="relative overflow-hidden">
+      <section className="grain relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary-soft via-cream to-accent-soft" />
         <div
-          className="absolute -left-24 -top-24 h-96 w-96 rounded-full opacity-60 blur-3xl"
+          className="absolute -left-24 -top-24 h-[28rem] w-[28rem] rounded-full opacity-50 blur-3xl"
           style={{ background: "var(--brand-primary)" }}
         />
         <div
-          className="absolute -bottom-32 -right-20 h-96 w-96 rounded-full opacity-40 blur-3xl"
+          className="absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full opacity-35 blur-3xl"
           style={{ background: "var(--brand-accent)" }}
         />
+        {/* subtle decorative rings */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-0 flex justify-center opacity-40">
+          <div className="h-[36rem] w-[36rem] rounded-full border border-ink/[0.04]" />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-0 flex justify-center opacity-40">
+          <div className="h-[52rem] w-[52rem] rounded-full border border-ink/[0.03]" />
+        </div>
+
         <div className="container-site relative flex flex-col items-center py-20 text-center md:py-32">
-          <p className="animate-fade-up badge badge-featured mb-6 !px-4 !py-1.5 !text-xs !uppercase !tracking-[0.2em]">
+          <p className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary shadow-soft backdrop-blur">
             <Flower2 size={13} />
             Premium Floral Studio
+            <span className="divider-dot" />
+            Est. Fresh Daily
           </p>
           <h1
-            className="animate-fade-up max-w-3xl font-display text-4xl font-semibold leading-[1.12] text-ink md:text-6xl md:leading-[1.08]"
+            className="animate-fade-up max-w-3xl font-display text-4xl font-semibold leading-[1.08] text-ink md:text-[3.75rem] md:leading-[1.04]"
             style={{ animationDelay: "80ms" }}
           >
             {settings.hero_title}

@@ -38,7 +38,7 @@ export default function ProductCard({
 
       <div className="flex flex-1 flex-col p-5">
         {category && (
-          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+          <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-primary/90">
             {category.name}
           </p>
         )}
@@ -54,21 +54,26 @@ export default function ProductCard({
           </p>
         )}
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-line/70 pt-4">
-          <span className="text-sm font-semibold text-ink">
-            {formatPrice(product.price) !== null
-              ? formatPrice(product.price)
-              : "Price on request"}
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-line/60 pt-4">
+          <span className="font-display text-base font-semibold text-ink">
+            {formatPrice(product.price) !== null ? (
+              <>
+                <span className="text-primary">₹</span>
+                {formatPrice(product.price)}
+              </>
+            ) : (
+              <span className="text-sm font-medium text-ink-soft">
+                Price on request
+              </span>
+            )}
           </span>
-          <div className="flex items-center gap-2">
-            <Link
-              href={`/products/${product.slug}`}
-              className="btn btn-soft btn-sm"
-            >
-              View Details
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
+          <Link
+            href={`/products/${product.slug}`}
+            className="btn btn-soft btn-sm"
+          >
+            View
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
       </div>
       <div className="px-5 pb-5">
